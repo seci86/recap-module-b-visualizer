@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RECAP – Plant Cyber Maturity Scoring</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2430;--mu:#667085;--bd:#e3e7ee;--ac:#0b6e99;--g:#1a8f5a;--a:#d98a0b;--r:#c8382f;--grid:#d5dae3;--hl:#eaf4f9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141a;--card:#171e27;--tx:#e6ebf2;--mu:#94a0b3;--bd:#27313e;--ac:#4cb5e0;--g:#3cc88a;--a:#f0a830;--r:#f0645a;--grid:#2e3947;--hl:#1b2a36}}
+:root[data-theme="dark"]{--bg:#0f141a;--card:#171e27;--tx:#e6ebf2;--mu:#94a0b3;--bd:#27313e;--ac:#4cb5e0;--g:#3cc88a;--a:#f0a830;--r:#f0645a;--grid:#2e3947;--hl:#1b2a36}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{width:100%;max-width:none;margin:0;padding:16px}
+h1{font-size:20px;margin:0}h2{font-size:14px;margin:0 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.sub{color:var(--mu);margin:2px 0 14px}
+.grid{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr) minmax(0,1.2fr);gap:14px}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.grid>.c3{grid-column:1/-1}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip,.tg button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer}
+.chip.on,.tg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pl{display:block;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:8px 10px;margin-bottom:6px;cursor:pointer}
+.pl.on{background:var(--hl);border-color:var(--ac)}
+.pl .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.pl .m{color:var(--mu);font-size:12px}
+.bar{height:6px;border-radius:4px;background:var(--grid);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:12px}
+.kp div{border:1px solid var(--bd);border-radius:8px;padding:6px 8px}.kp b{display:block;font-size:20px}.kp span{font-size:11px;color:var(--mu)}
+.cv{position:relative;height:420px}
+.tg{display:flex;gap:6px;margin-bottom:8px}
+.tbw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:480px;font-size:12.5px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--mu);font-weight:600}
+tr.hl td{background:var(--hl)}
+.b{display:inline-block;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:600;color:#fff;white-space:nowrap}
+.sc{display:inline-flex;gap:2px;vertical-align:middle}.sc i{width:9px;height:9px;border-radius:2px;background:var(--grid)}
+.note{font-size:12px;color:var(--mu);margin-top:10px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}
+.add{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.add input,.add select,#mx select,#crt select{font-size:12px;padding:3px 5px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}
+#mx{min-width:1900px}#mx select{font-size:11px;max-width:165px}#mx th{vertical-align:bottom;min-width:110px}#mx td{white-space:nowrap}#mx td:nth-child(2),#mx th:nth-child(2){position:sticky;left:0;background:var(--card);z-index:1}#mx a{color:var(--ac);text-decoration:none}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}.hm td,.hm th{text-align:center}
+.h2g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}@media(max-width:900px){.h2g{grid-template-columns:1fr}}
+#qp select,#qp input{font-size:12px;padding:3px 5px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}#qf select{max-width:240px}#qp input:disabled{opacity:.55;cursor:not-allowed}#qf h3{font-size:13px;margin:14px 0 4px}#qf table{min-width:640px}
+</style></head><body><div class="w">
+<h1>RECAP – Plant Cyber Maturity Scoring</h1>
+<p class="sub">Based on Annexure B (Plant Audit Checklist) · 15 audit parameters · weighted 0–5 score, extended with the CARES-RE layer (criticality, evidence, caps, bands, risk priority) · <b>dummy data for illustration</b></p>
+<div class="card" id="hero" style="margin-bottom:14px"></div>
+<div class="add" style="margin-bottom:14px"><button id="qopen" class="chip on">Submit data for current period</button></div>
+<div class="card" id="qp" style="display:none;margin-bottom:14px"><h2>CARES-RE questionnaire</h2>
+<div class="add"><label>Plant <select id="qpl"></select></label><label>Late CERT-In reports <input id="ql" type="number" min="0" style="width:60px"></label><label>Monthly form overdue (days) <input id="qo" type="number" min="0" style="width:70px"></label><label>Evidence upload <input type="file" disabled title="Not available yet"></label><span class="note" style="margin:0">coming soon</span></div>
+<div id="qr"></div><div id="qf" style="max-height:520px;overflow:auto"></div>
+<div class="add" style="margin-top:10px"><button id="qs1" class="chip on">Submit and save score</button><button id="qc" class="chip">Close</button></div>
+<div class="tbw" id="qsv"></div>
+<p class="note">Each answer becomes a 0–1 value and is multiplied by its evidence factor (verified 1.0 · unverified 0.85 · missing 0.60 · contradicted 0); domain scores, penalty, caps and bands follow the methodology below. Only questions that apply to the chosen plant are shown. Entity-level questions are shared by every plant of that entity. Saved scores are held in memory for this session only and are lost when the page is reloaded.</p></div>
+<div class="grid">
+ <div class="card"><h2>Plants (ranked)</h2><div class="chips" id="chips"></div><div id="list"></div></div>
+ <div class="card"><h2 id="pn">Plant</h2><div class="kp" id="kp"></div><p class="note" id="why" style="margin:0 0 10px"></p>
+  <div class="tg"><button id="ba" class="on">By control area (10)</button><button id="bp">By parameter (15)</button><button id="bd">By CARES-RE domain (10)</button></div>
+  <div class="cv"><canvas id="rc"></canvas></div>
+  <p class="note">Outer ring = 5. Dashed line = compliance threshold (4). Grey line = average of plants shown in the list. Click a point to highlight its rows in the table.</p></div>
+ <div class="card c3" id="pd"><h2>Selected plant · parameter detail</h2><div class="chips" id="tabs"></div><div class="tbw"><table id="tb"></table></div><div id="tx"></div></div>
+</div>
+<div style="margin-top:14px"><div class="card"><h2 id="hh">Compliance score history</h2><div class="tg"><button id="hv1" class="on">Selected plant vs average</button><button id="hv2">All plants</button><button id="hv3">Selected plant by domain (D1–D10)</button></div><div class="cv" style="height:380px"><canvas id="hc"></canvas></div><p class="note">12 monthly snapshots, Dec 25 to Nov 26. <b>History is dummy data</b> for illustration; the last point (Nov 26) is the live CPS and moves when you change an answer. Dashed lines are band cut-offs (A 85 · B 70 · C 50). In production a snapshot is frozen at each monthly cut-off. Click a legend entry to hide or show a line.</p></div></div>
+<div class="card"><h2>Scoring methodology</h2>
+<p><b>1. Answer each question.</b> Every answer becomes a value from 0 to 1 (Yes = 1, Partial = 0.5, No = 0; maturity levels, dates and percentages are scaled the same way).</p>
+<p><b>2. Apply the evidence.</b> The value is multiplied by how well the answer is backed up: verified 1.0 · unverified 0.85 · missing 0.60 · contradicted 0.</p>
+<p><b>3. Score each domain (0–100).</b> This is the weighted average of the domain's questions. Questions that do not apply to a plant are left out.</p>
+<p><b>4. Combine into the readiness score (CPS, 0–100).</b> This is the weighted average of the ten domain scores, minus 5 points for each late CERT-In report (maximum 15).</p>
+<p><b>5. Apply caps.</b> Failing a critical control (⚑), such as no CISO, no 180-day logs or an OT system reachable from the internet, limits the score however good the rest is: below 70 for most, below 50 for the most serious.</p>
+<p><b>Bands:</b> A Resilient ≥85 · B Compliant ≥70 · C Developing ≥50 · D Weak ≥30 · E Critical &lt;30.</p>
+<p><b>Criticality</b> (Low, Medium, High, Critical) shows how much harm a compromise could cause, based on plant facts such as capacity, grid voltage, remote access and CII status.</p>
+<p><b>Risk</b> (Low, Medium, High, Critical) combines criticality with the gap in the readiness score, so a critical plant with weak controls ranks highest.</p>
+<p><b>Audit maturity</b> is a separate view from the Annexure B checklist: 15 parameters scored 0–5 and shown as L1 Initial to L5 Leading. It does not change the readiness score.</p>
+<p class="note">Weights, thresholds and caps are starting values to be calibrated in a pilot.</p>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+var AREAS=["Network Segmentation","Access Control","SCADA / DCS","Physical Security","Monitoring & IR","Remote Access","Backup & OT Resilience","System Hardening","Asset Inventory","Vendor Verification"];
+// [area, parameter, weight, M=Must Have / S=Should Have]
+var Q=[[0,"Zone diagram, asset-to-zone map, OT-IT isolation",9,"M"],[0,"Network diagram, DMZ host list, data flow",6,"M"],[0,"Firewall rules, default-deny, policy",9,"M"],[0,"Minimum basic technologies in architecture",5,"M"],[0,"Advanced tech (DPI, WAF, EDR/XDR)",3,"S"],[0,"SRA/VPN config, MFA, session recording",6,"M"],[1,"Access control for all IT-OT systems",8,"M"],[2,"SCADA/DCS secure access and encryption",8,"M"],[3,"Server / control room access",4,"M"],[4,"SIEM, NTP sync and log monitoring",10,"M"],[5,"Secure remote access (JIT, MFA, isolation)",8,"M"],[6,"Backup schedule, storage, ransomware protection",7,"M"],[7,"OS / OT hardening, configuration mgmt",6,"M"],[8,"Asset inventory and critical systems list",5,"M"],[9,"Vendor / OEM verification, SBOM, EOL",6,"M"]];
+var P=[["Rajasthan Solar Park-A","Solar","Rajasthan",300,[5,4,5,4,3,5,4,5,4,5,4,5,4,4,4]],["Gujarat Wind Ridge","Wind","Gujarat",150,[4,4,3,4,2,4,4,3,5,3,4,0,3,3,4]],["Tamil Nadu Hybrid-1","Hybrid","Tamil Nadu",250,[3,3,4,3,1,3,3,3,4,3,2,3,3,2,3]],["Karnataka Solar-B","Solar","Karnataka",100,[2,3,2,2,0,2,3,2,3,2,2,3,2,2,2]],["Maharashtra BESS Hub","Storage","Maharashtra",80,[5,5,4,5,4,4,5,4,5,5,5,4,5,5,5]],["Andhra Pradesh Solar-C","Solar","Andhra Pradesh",200,[3,2,3,3,1,3,2,3,3,2,3,2,3,3,2]],["MP Wind-Hybrid","Hybrid","Madhya Pradesh",175,[1,2,1,2,0,1,2,1,2,1,1,2,1,1,2]],["UP Solar-D","Solar","Uttar Pradesh",60,[4,3,4,3,2,3,3,4,4,3,3,3,4,3,3]]];
+var TIERS=[[4.5,"L5 Leading"],[3.5,"L4 Advanced"],[2.5,"L3 Intermediate"],[1.5,"L2 Basic"],[0,"L1 Initial"]];
+// CARES-RE inputs per plant (same order as P): e=entity, f=F1..F9 (1-5), v=evidence per parameter (V verified, U unverified, M missing, X contradicted), l=late CERT-In reports, d=days form overdue, t=timeliness %, g=entity CISO/C-CMP gate met
+var X=[{e:"Surya Energy Group",f:[4,4,4,3,3,2,2,3,3],v:"VVVVUVVVVVUVVVV",l:0,d:0,t:100,g:1},{e:"Vayu Renewables",f:[4,3,3,3,4,3,1,2,3],v:"VUUVMVUUVUVMUUV",l:1,d:0,t:92,g:0},{e:"Vayu Renewables",f:[5,4,4,4,3,4,3,3,4],v:"UUUUMUUUUUMUUMU",l:0,d:0,t:83,g:0},{e:"Surya Energy Group",f:[4,3,2,3,2,2,1,2,3],v:"UMUMXMUMUMMUUMM",l:2,d:12,t:67,g:1},{e:"Urja Storage & Solar",f:[3,4,4,4,2,3,5,3,5],v:"VVVVVVVVVVVVVVV",l:0,d:0,t:100,g:1},{e:"Urja Storage & Solar",f:[4,3,3,3,3,4,1,2,3],v:"UUUMMUUUUMUMUUM",l:0,d:0,t:75,g:1},{e:"Vayu Renewables",f:[4,3,4,4,5,4,2,3,4],v:"MXMMXMMMMXMMMMM",l:1,d:40,t:42,g:0},{e:"Surya Energy Group",f:[3,2,2,2,2,1,1,1,2],v:"UUVUMUUVUUUUUUU",l:0,d:0,t:92,g:1}];
+var CC={},FQ=["M","Q","H","Y"],FR=["Y","Y","Q","Y","H","M","Q","Q","H","M","M","Q","Q","Q","Y"],EF={V:1,U:.85,M:.6,X:0},FW=[20,15,10,15,10,10,10,5,5];
+var FN=["Installed capacity","Grid interface voltage","Remote dispatch / control","IT-OT interface","Remote access origin","Foreign critical OT","CII status","Group exposure","CIA impact (FIPS 199)"];
+function tierOf(c,f7){return f7==5||c>=70?"C1":c>=50?"C2":c>=30?"C3":"C4"}
+function bandOf(v){return v>=85?"A":v>=70?"B":v>=50?"C":v>=30?"D":"E"}
+function prOf(v){return v>=40?"P1":v>=25?"P2":v>=10?"P3":"P4"}
+function eff(f,t){var i=FQ.indexOf(f);return FQ[t=="C1"?Math.max(0,i-1):t=="C4"?Math.min(3,i+1):i]}
+var DOM=[["D1","Governance & Organisation",12,"Govern","vii, ix, xi"],["D2","IT/OT Architecture & Segregation",15,"Protect","i, iv"],["D3","Remote Access & O&M Security",12,"Protect","vi"],["D4","Hosting: DC/DRC and Cloud Compliance",8,"Protect, Recover","ii"],["D5","Logging & Monitoring",12,"Detect","v"],["D6","Incident Response & C-CMP",12,"Respond, Recover","xiii"],["D7","Asset Inventory & CII",8,"Identify","iii, viii, xii"],["D8","Vulnerability, Patch & Perimeter",8,"Protect, Identify","iv"],["D9","Threat Intelligence & CSK",6,"Detect","x"],["D10","Supply Chain & Awareness",7,"Govern","(new)"]];
+// [id, domain, question, scope E/P, type Y=yes/partial/no M=maturity D=date N=percent, weight, critical, evidence required, default freq, T1, T2 (months, date type)]
+var QB=[["D1.1",0,"A CISO is designated; name, contact details and appointment order are recorded in the portal profile.","E","Y",5,1,1,"Q"],
+["D1.2",0,"An Alternate CISO is designated and recorded in the portal profile.","E","Y",3,1,1,"Q"],
+["D1.3",0,"A cybersecurity policy approved by top management is in force. When was it last approved or reviewed?","E","D",4,0,1,"Y",12,18],
+["D1.4",0,"A dedicated InfoSec / IT security cell exists with defined roles and responsibilities. How mature is it?","E","M",3,0,0,"Y"],
+["D1.5",0,"Top management (CMD/CXO) reviewed cybersecurity status in the last quarter.","E","Y",3,0,1,"Q"],
+["D1.6",0,"An escalation matrix with contact details of top management is documented and verified.","E","Y",2,0,0,"H"],
+["D2.1",1,"The IT-OT network architecture (zones and conduits) is documented. When was it last updated?","P","D",4,0,1,"Y",12,18],
+["D2.2",1,"The OT network is segregated from IT through a firewall/DMZ, with no direct flat connectivity.","P","Y",5,1,1,"Q"],
+["D2.3",1,"Only required protocols and ports are permitted across the IT-OT boundary; unused services are disabled.","P","Y",3,0,0,"Q"],
+["D2.4",1,"Industrial protocols (Modbus, DNP3, IEC 60870-5-104) are not exposed beyond the OT zone except through controlled, monitored gateways.","P","Y",4,0,0,"Q"],
+["D2.5",1,"No OT/ICS asset is directly reachable from the internet (confirmed by an external exposure scan).","P","Y",5,1,1,"M"],
+["D2.6",1,"Cellular, radio and GPRS modems and other wireless links on OT are secured (private APN or VPN, default credentials changed).","P","M",3,0,0,"H"],
+["D3.1",2,"All remote access paths to IT/OT (users, vendors, tools, origin) are inventoried and current.","P","Y",4,0,1,"Q"],
+["D3.2",2,"Remote access is allowed only through an MFA-protected VPN or jump host.","P","Y",5,1,1,"M"],
+["D3.3",2,"Remote sessions are logged and recorded, and the records are retained.","P","Y",4,1,1,"M"],
+["D3.4",2,"Every remote access origin outside India is approved by management with documented justification.","P","Y",5,1,1,"M"],
+["D3.5",2,"Vendor remote access is time-bound and approved per session or per window.","P","M",3,0,0,"Q"],
+["D3.6",2,"Privileged and remote-access accounts are reviewed regularly. When was the last review?","P","D",3,0,1,"Q",3,6],
+["D4.1",3,"DC and DR centre locations (India/abroad), ownership and service provider are declared and comply with MeitY and CERT-In requirements.","P","Y",4,0,1,"H"],
+["D4.2",3,"Cloud services used for plant data are from MeitY-empanelled providers or Government cloud.","P","Y",4,0,1,"Y"],
+["D4.3",3,"A DR drill was conducted. When was the last drill?","P","D",4,0,1,"H",6,12],
+["D4.4",3,"A backup restoration test was completed. When was the last test?","P","D",3,0,1,"Q",3,6],
+["D4.5",3,"Hosting and service-provider contracts include security, log-access and incident-notification obligations.","P","Y",2,0,1,"Y"],
+["D5.1",4,"ICT system logs are retained for a rolling 180 days within Indian jurisdiction.","P","Y",5,1,1,"M"],
+["D5.2",4,"System clocks are synchronised to NIC/NPL NTP servers (or sources traceable to them).","P","Y",2,0,0,"Q"],
+["D5.3",4,"Logs from IT systems are centrally collected (SIEM or log server).","P","M",4,0,0,"M"],
+["D5.4",4,"OT/SCADA logs (not only IT logs) are captured and retained.","P","M",4,0,0,"M"],
+["D5.5",4,"Alerts and logs were reviewed and triaged during the period.","P","Y",3,0,0,"M"],
+["D5.6",4,"Log integrity is protected (restricted access, tamper resistance).","P","Y",2,0,0,"Q"],
+["D6.1",5,"All reportable cyber incidents in the period were reported to CERT-In within 6 hours of noticing. (Choose N/A if there were none.)","P","Y",5,1,1,"M"],
+["D6.2",5,"A Cyber Crisis Management Plan (C-CMP) is in force and approved by the competent authority. When was it last approved?","E","D",5,1,1,"Y",12,24],
+["D6.3",5,"A cyber mock drill was conducted. When was the last drill?","E","D",4,0,1,"H",6,12],
+["D6.4",5,"Crisis response team contact details were verified in the last quarter.","E","Y",2,0,0,"Q"],
+["D6.5",5,"Post-incident reviews and corrective actions were completed for incidents in the period. (N/A if none.)","P","Y",2,0,0,"Q"],
+["D6.6",5,"OT-specific response playbooks (ransomware, inverter/BMS compromise) exist and have been exercised.","P","M",3,0,0,"H"],
+["D7.1",6,"The IT and OT asset inventory is complete and was updated in the last quarter.","P","M",4,0,1,"Q"],
+["D7.2",6,"Assets are classified as critical / non-critical using a documented method.","P","M",3,0,0,"H"],
+["D7.3",6,"The CII status declaration is current; any asset notified or proposed as CII is declared in the portal.","P","Y",4,0,1,"Y"],
+["D7.4",6,"CII scope, asset classification and protection strategy are documented.","P","M",4,0,1,"Y"],
+["D7.5",6,"Plant category, criticality and operational parameters in the profile were reviewed and are accurate.","P","Y",2,0,0,"Y"],
+["D8.1",7,"VAPT of the IT environment and, where feasible, the OT/ICS environment was done by a CERT-In-empanelled auditor. When was the last VAPT?","P","D",5,0,1,"H",12,18],
+["D8.2",7,"Critical and high vulnerabilities are closed within the defined timeline.","P","Y",4,0,0,"M"],
+["D8.3",7,"The firewall and VPN rule-base was reviewed. When was the last review?","P","D",3,0,1,"Q",6,12],
+["D8.4",7,"Firmware and patch management for OT assets (inverters, PLC/RTU, gateways) follows vendor-validated updates.","P","M",3,0,0,"Q"],
+["D8.5",7,"Default and vendor-supplied credentials are changed on all IT/OT devices.","P","Y",4,0,0,"Q"],
+["D9.1",8,"The entity is onboarded to Cyber Swachhta Kendra and the agent is deployed on endpoints.","E","Y",3,0,1,"Q"],
+["D9.2",8,"All public IP addresses used by the plant are listed in the portal and current.","P","Y",3,0,0,"M"],
+["D9.3",8,"CERT-In advisories applicable to the plant were reviewed and acted on within the defined timeline.","P","Y",2,0,0,"M"],
+["D10.1",9,"OEM and vendor contracts include security obligations (patching, vulnerability disclosure, incident notification, remote access terms).","E","M",3,0,1,"Y"],
+["D10.2",9,"Applicable Government of India trusted-source requirements are met for critical OT components, verified by the entity.","P","Y",4,0,1,"Y"],
+["D10.3",9,"Share of staff who completed cybersecurity awareness training in the year (target 90%, minimum 70%).","E","N",3,0,1,"Y"],
+["D10.4",9,"Share of OT/ICS operations and maintenance personnel who completed OT-specific security training in the year.","P","N",2,0,1,"Y"]];
+var OL={Y:["No","Partial","Yes"],M:["0 · Not implemented","1 · Ad hoc / informal","2 · Documented, partly implemented","3 · Implemented, consistently followed","4 · Measured, reviewed, improving"],D:["Within last 3 months","3–6 months ago","6–12 months ago","12–18 months ago","18–24 months ago","Over 24 months / no record"],N:["90% or more","70–89%","Below 70%"]};
+var EL=["Verified by reviewer","Uploaded, not verified","Required, not provided","Contradicted by reviewer"],EFQ=[1,.85,.6,0],UB=[3,6,12,18,24,1e9];
+var PF=[[1,1,1],[1,0,0],[1,1,1],[0,0,0],[1,1,1],[1,0,1],[1,1,0],[0,0,0]]; // per plant: has DR centre, uses cloud, third-party hosted
+function qual(k){var f=0;Q.forEach(function(q,i){f+=q[2]*P[k][4][i]});return f/500}
+function gen(qi,qu,sd){var q=QB[qi],j=(((sd*131+qi*17+7)%100)/100-.5)*.5,z=Math.max(0,Math.min(1,qu+j)),t=q[4];
+ return[t=="Y"?(z>=.65?2:z>=.35?1:0):t=="M"?Math.round(z*4):t=="D"?Math.min(5,Math.round((1-z)*5)):(z>=.65?0:z>=.35?1:2),z>=.8?0:z>=.5?1:(sd%2?2:1)]}
+function newSt(){return{a:QB.map(function(){return 0}),e:QB.map(function(){return 2})}}
+var I61=QB.findIndex(function(q){return q[0]=="D6.1"});
+var PS=P.map(function(p,k){var o={a:[],e:[]};QB.forEach(function(q,qi){var r=gen(qi,qual(k),k);o.a.push(r[0]);o.e.push(r[1])});if(X[k].l>0)o.a[I61]=0;return o});
+var ES={};X.forEach(function(x,k){if(!ES[x.e]){var ks=[];X.forEach(function(y,j){if(y.e==x.e)ks.push(j)});var qa=ks.reduce(function(a,j){return a+qual(j)},0)/ks.length,o={a:[],e:[]};QB.forEach(function(q,qi){var r=gen(qi,qa,60+ks[0]);o.a.push(r[0]);o.e.push(r[1])});ES[x.e]=o}});
+function app(id,k){var f=X[k].f,pf=PF[k];return id=="D3.2"||id=="D3.3"||id=="D3.5"?f[4]>=2:id=="D3.4"?f[4]>=4:id=="D4.2"?!!pf[1]:id=="D4.3"?!!pf[0]:id=="D4.5"?!!pf[2]:id=="D7.4"?f[6]>=3:true}
+function val(q,a){var t=q[4];if(t=="Y")return a==3?null:[0,.5,1][a];if(t=="M")return a/4;if(t=="D"){var u=UB[a];return u<=q[9]?1:u<=q[10]?.5:0}return[1,.5,0][a]}
+function qinfo(k,qi){var q=QB[qi],st=q[3]=="E"?ES[X[k].e]:PS[k],v=app(q[0],k)?val(q,st.a[qi]):null;if(v==null)return{ap:0};var e=q[7]?EFQ[st.e[qi]]:1;return{ap:1,v:v,e:e,q:v*e}}
+function cares(k){var x=X[k],f=x.f,cs=0,ds=DOM.map(function(){return[0,0]}),out=f[4]>=4,caps=[];
+ f.forEach(function(v,i){cs+=FW[i]*(v-1)/4});var tr=tierOf(cs,f[6]);
+ var cp={"D1.1":69.99,"D1.2":69.99,"D5.1":69.99,"D6.1":69.99,"D6.2":69.99,"D2.2":tr=="C1"||tr=="C2"?49.99:69.99,"D2.5":49.99,"D3.2":out?49.99:69.99,"D3.3":out?49.99:69.99,"D3.4":49.99};
+ QB.forEach(function(q,qi){var o=qinfo(k,qi);if(!o.ap)return;ds[q[1]][0]+=q[5]*o.q;ds[q[1]][1]+=q[5];if(q[6]&&o.v<.5)caps.push([q[0]+" failed",cp[q[0]]])});
+ if(x.d>30)caps.push(["Monthly form overdue over 30 days",49.99]);
+ var doms=ds.map(function(z){return z[1]?z[0]/z[1]*100:null}),sw=0,sa=0;doms.forEach(function(v,i){if(v!=null){sw+=DOM[i][2];sa+=DOM[i][2]*v}});
+ var raw=sw?sa/sw:0,pen=Math.min(15,5*x.l),lo=caps.reduce(function(a,c){return Math.min(a,c[1])},100),cps=Math.min(Math.max(0,raw-pen),lo),rpi=cs*(100-cps)/100;
+ return{cs:cs,ct:tr,raw:raw,pen:pen,caps:caps,lo:lo,cps:cps,bd:bandOf(cps),rpi:rpi,pr:prOf(rpi),doms:doms,x:x}}
+var pl=P.map(function(p,pi){var s=p[4],f=0;Q.forEach(function(q,i){f+=q[2]*s[i]});f/=100;
+ var cap=Q.some(function(q,i){return q[3]=="M"&&s[i]==0});var t=TIERS.find(function(x){return f>=x[0]});
+ if(cap&&f>=3.5)t=TIERS[2];return Object.assign({k:pi,n:p[0],ty:p[1],st:p[2],mw:p[3],s:s,f:f,tier:t[1],cap:cap&&f>=3.5},cares(pi))}).sort(function(a,b){return b.f-a.f});
+var srt="r",sel=pl[0],flt="All",mode="a",hlA=-1,ch=null;
+function col(v){return v>=4?"var(--g)":v>=2?"var(--a)":"var(--r)"}
+function stat(v){return v>=4?"Complied":v>=2?"Partial":"Not complied"}
+function sev(v,t){if(v>=4)return"";if(t=="S")return"Low";return v<=1?"Critical":v==2?"High":"Medium"}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function areaScores(p){return AREAS.map(function(_,a){var w=0,t=0;Q.forEach(function(q,i){if(q[0]==a){w+=q[2];t+=q[2]*p.s[i]}});return t/w})}
+function shown(){return pl.filter(function(p){return flt=="All"||p.ty==flt}).sort(function(a,b){return srt=="r"?b.rpi-a.rpi:b.f-a.f})}
+function drawList(){var c=document.getElementById("chips");c.innerHTML="";[["r","Rank: RPI"],["f","Rank: score"]].forEach(function(o){var b=document.createElement("button");b.className="chip"+(o[0]==srt?" on":"");b.textContent=o[1];b.onclick=function(){srt=o[0];drawAll()};c.appendChild(b)});["All","Solar","Wind","Hybrid","Storage"].forEach(function(t){var b=document.createElement("button");b.className="chip"+(t==flt?" on":"");b.textContent=t;b.onclick=function(){flt=t;var s=shown();if(s.indexOf(sel)<0)sel=s[0];drawAll()};c.appendChild(b)});
+ var l=document.getElementById("list");l.innerHTML="";shown().forEach(function(p,i){var b=document.createElement("button");b.className="pl"+(p==sel?" on":"");
+ b.innerHTML='<div class="t"><span>'+(i+1)+". "+p.n+'</span><span style="color:'+col(p.cps/20)+'">'+p.cps.toFixed(1)+" "+p.bd+'</span></div><div class="m"><b>'+p.x.e+"</b> · "+p.ty+" · "+p.mw+" MW · "+"Criticality "+cat(p.ct)+" · Risk "+cat(p.pr)+" · "+p.tier+'</div><div class="bar"><i style="width:'+p.cps+"%;background:"+col(p.cps/20)+'"></i></div>';
+ b.onclick=function(){sel=p;hlA=-1;drawAll()};l.appendChild(b)})}
+function drawKpi(){drawHero();var s=sel.s,ok=0,cr=0;Q.forEach(function(q,i){if(s[i]>=4)ok++;if(sev(s[i],q[3])=="Critical")cr++});
+ document.getElementById("pn").textContent=sel.n+" · "+sel.ty+" · "+sel.mw+" MW";
+ document.getElementById("kp").innerHTML=[[sel.cps.toFixed(1)+" · "+sel.bd,"CPS · band"],[cat(sel.ct),"Criticality"],[cat(sel.pr),"Risk"],[sel.f.toFixed(2)+" / 5","Audit score"],[sel.tier+(sel.cap?" *":""),"Maturity tier"],[ok+" / 15","Parameters complied"],[cr,"Critical gaps"]].map(function(x){return"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("")+(sel.cap?'<p class="note" style="grid-column:1/-1;margin:0">* Capped at L3: a Must Have parameter scores 0.</p>':"")}
+function cat(t){var n={C1:"Critical",C2:"High",C3:"Medium",C4:"Low",P1:"Critical",P2:"High",P3:"Medium",P4:"Low"}[t];return'<span style="color:var('+("C1C2P1P2".indexOf(t)>=0?"--r":"--g")+');font-weight:700">'+n+"</span>"}
+var tab="S",BN={A:"Resilient",B:"Compliant",C:"Developing",D:"Weak",E:"Critical"};
+function drawHero(){var p=sel,s=ser(p),c=col(p.cps/20),n=pl.length,avg=pl.reduce(function(a,x){return a+x.cps},0)/n,T=function(b,l){return"<div><b>"+b+"</b><span>"+l+"</span></div>"};
+ document.getElementById("hero").innerHTML="<h2>Dashboard · "+p.n+"</h2>"+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:center"><div><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><b style="font-size:46px;line-height:1;color:'+c+'">'+p.cps.toFixed(1)+'</b><span>/ 100 · <b>Band '+p.bd+" · "+BN[p.bd]+'</b></span></div><div class="bar" style="height:10px"><i style="width:'+p.cps+"%;background:"+c+'"></i></div><p class="note" style="margin:6px 0 0">Cyber readiness score (CPS) of this plant. Criticality '+cat(p.ct)+" · risk "+cat(p.pr)+" · audit maturity "+p.tier+(p.cap?" *":"")+'</p></div><div class="kp" style="margin:0">'+T(cat(p.ct),"Criticality")+T(cat(p.pr),"Risk")+T(p.tier,"Audit maturity")+T(dl(s[11]-s[10]),"vs last month")+T(avg.toFixed(1),"Portfolio avg CPS ("+n+" plants)")+T(pl.filter(function(x){return x.bd<"C"}).length+" / "+n,"Compliant (A–B)")+T(pl.filter(function(x){return x.bd>"C"}).length,"Weak or critical (D–E)")+T(pl.filter(function(x){return x.pr=="P1"}).length,"P1 plants")+"</div></div>"}
+function drawTable(){var T=[["S","Scoring summary"]];DOM.forEach(function(d,i){var v=sel.doms[i];T.push([i,d[0]+" "+d[1].split(" & ")[0].split(":")[0]+" · "+(v==null?"n/a":v.toFixed(0))])});T.push(["A","Annexure B (15)"]);
+ var c=document.getElementById("tabs");c.innerHTML="";T.forEach(function(t){var b=document.createElement("button");b.className="chip"+(t[0]===tab?" on":"");b.textContent=t[1];b.onclick=function(){tab=t[0];drawTable()};c.appendChild(b)});
+ var tb=document.getElementById("tb"),tx=document.getElementById("tx");tx.innerHTML="";if(tab==="S")tabSum(tb);else if(tab==="A")tabAud();else tabDom(tb,tx,tab)}
+function tabSum(tb){var p=sel,sw=0,sa=0;DOM.forEach(function(d,i){if(p.doms[i]!=null){sw+=d[2];sa+=d[2]*p.doms[i]}});
+ var R=[["1","Domain scores","Per question: answer value × evidence factor. Domain = Σ weight × q ÷ Σ weight × 100",DOM.map(function(d,i){return d[0]+" "+(p.doms[i]==null?"n/a":p.doms[i].toFixed(0))}).join(" · ")],
+ ["2","Raw CPS","Σ (domain weight × domain score) ÷ Σ domain weight, applicable domains only",sa.toFixed(0)+" ÷ "+sw+" = <b>"+p.raw.toFixed(1)+"</b>"],
+ ["3","Penalty","5 points per late or missed CERT-In report, maximum 15",p.x.l+" late report(s) → <b>− "+p.pen+"</b>"],
+ ["4","Critical-control caps","A failed critical control caps the score; the lowest cap wins",p.caps.length?p.caps.map(function(c){return c[0]+" → "+c[1]}).join("; ")+" → <b>cap "+p.lo+"</b>":"None triggered"],
+ ["5","Final CPS and band","min( max(0, raw − penalty), cap )","<b>"+p.cps.toFixed(1)+"</b> · band "+p.bd+" "+BN[p.bd]],
+ ["6","Criticality CS","Σ F-weight × (factor − 1) ÷ 4 over F1–F9, banded into Low, Medium, High or Critical","<b>"+cat(p.ct)+"</b>"],
+ ["7","Risk priority RPI","CS × (100 − CPS) ÷ 100, banded into Low, Medium, High or Critical","<b>"+cat(p.pr)+"</b>"],
+ ["8","Audit maturity (Annexure B)","Σ weight × score ÷ 100 over 15 parameters; separate view, does not feed the CPS","<b>"+p.f.toFixed(2)+" / 5</b> · "+p.tier]];
+ tb.innerHTML="<tr><th>Step</th><th>Component</th><th>Rule</th><th>This plant</th></tr>"+R.map(function(r){return"<tr><td>"+r[0]+"</td><td><b>"+r[1]+"</b></td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>"}).join("")}
+function tabDom(tb,tx,i){var p=sel,k=p.k,d=DOM[i],sw=0,sp=0,h="<tr><th>ID</th><th>Parameter</th><th>Scope</th><th>Wt</th><th>Freq</th><th>Answer</th><th>Evidence</th><th>Score</th><th>Pts</th></tr>";
+ QB.forEach(function(q,qi){if(q[1]!=i)return;var o=qinfo(k,qi),st=q[3]=="E"?ES[p.x.e]:PS[k],sc=q[3]=="E"?"Entity":"Plant";
+  if(!o.ap){h+='<tr style="opacity:.6"><td>'+q[0]+"</td><td>"+q[2]+"</td><td>"+sc+"</td><td>"+q[5]+'</td><td colspan="5">Not applicable · excluded, weights re-normalised</td></tr>';return}
+  sw+=q[5];sp+=q[5]*o.q;
+  h+="<tr><td>"+q[0]+(q[6]?" ⚑":"")+"</td><td>"+q[2]+"</td><td>"+sc+"</td><td>"+q[5]+"</td><td>"+eff(q[8],p.ct)+"</td><td>"+OL[q[4]][st.a[qi]]+"</td><td>"+(q[7]?EL[st.e[qi]]:"–")+'</td><td><span class="b" style="background:'+col(o.q*5)+'">'+Math.round(o.q*100)+"</span>"+(q[6]?(o.v<.5?" ✖":o.v==.5?" ⚠":""):"")+"</td><td>"+(q[5]*o.q).toFixed(2)+"/"+q[5]+"</td></tr>"});
+ h+='<tr><th colspan="3">Domain total</th><th>'+sw+'</th><th colspan="4"></th><th>'+sp.toFixed(2)+"/"+sw+"</th></tr>";tb.innerHTML=h;
+ var v=p.doms[i],sa=0;DOM.forEach(function(x,j){if(p.doms[j]!=null)sa+=x[2]});
+ tx.innerHTML=v==null?'<p class="note">No applicable parameters in this domain for this plant.</p>':'<p class="note"><b>'+d[0]+" score</b> = Σ(weight × score) ÷ Σ weight = "+sp.toFixed(2)+" ÷ "+sw+" × 100 = <b>"+v.toFixed(1)+"</b>. Domain weight "+d[2]+" of "+sa+" → contributes "+(d[2]*v/sa).toFixed(1)+" pts to the raw CPS. Parameter score (0–100) = answer value × evidence factor. ⚑ critical control (✖ failed, ⚠ partial). NIST CSF 2.0: "+d[3]+" · RFP items "+d[4]+'.</p>';
+ }
+function tabAud(){var h="<tr><th>#</th><th>Control area</th><th>Parameter</th><th>Req.</th><th>Wt</th><th>Freq</th><th>Score</th><th>Status</th><th>Gap</th><th>Pts</th></tr>";
+ Q.forEach(function(q,i){var v=sel.s[i],sv=sev(v,q[3]),sc="";for(var k=1;k<=5;k++)sc+='<i style="background:'+(k<=v?col(v):"")+'"></i>';
+ h+='<tr class="'+(hlA==q[0]?"hl":"")+'"><td>'+(i+1)+"</td><td>"+AREAS[q[0]]+"</td><td>"+q[1]+"</td><td>"+(q[3]=="M"?"Must":"Should")+(CC[i]?" ⚑":"")+"</td><td>"+q[2]+"</td><td>"+eff(FR[i],sel.ct)+'</td><td><span class="sc">'+sc+"</span> "+v+'</td><td><span class="b" style="background:'+col(v)+'">'+stat(v)+"</span></td><td>"+(sv?'<span class="b" style="background:'+(sv=="Critical"?"var(--r)":sv=="High"?"#e0661a":sv=="Medium"?"var(--a)":"#6b7a90")+'">'+sv+"</span>":"–")+"</td><td>"+(q[2]*v/5).toFixed(1)+"/"+q[2]+"</td></tr>"});
+ h+='<tr><th colspan="4">Total</th><th>100</th><th colspan="4"></th><th>'+(sel.f*20).toFixed(1)+"/100</th></tr>";document.getElementById("tb").innerHTML=h}
+function drawRadar(){var s=shown(),labels,d,avg;
+ if(mode=="d"){labels=DOM.map(function(d){return d[0]+" "+d[1].split(" & ")[0].split(":")[0]});d=sel.doms.map(function(v){return v==null?0:v/20});avg=DOM.map(function(_,i){var z=s.filter(function(p){return p.doms[i]!=null});return z.length?z.reduce(function(a,p){return a+p.doms[i]/20},0)/z.length:0})}else if(mode=="a"){labels=AREAS;d=areaScores(sel);var m=s.map(areaScores);avg=AREAS.map(function(_,i){return m.reduce(function(a,r){return a+r[i]},0)/m.length})}
+ else{labels=Q.map(function(q,i){return(i+1)+". "+q[1].split(",")[0].split(" (")[0]});d=sel.s;avg=Q.map(function(_,i){return s.reduce(function(a,p){return a+p.s[i]},0)/s.length})}
+ var tc=css("--tx"),gc=css("--grid"),mu=css("--mu"),ac=css("--ac");
+ var data={labels:labels,datasets:[{label:sel.n,data:d,backgroundColor:ac+"44",borderColor:ac,borderWidth:2,pointBackgroundColor:d.map(col).map(function(c){return css(c.slice(4,-1))}),pointRadius:5,pointHoverRadius:8},
+ {label:"Average (shown plants)",data:avg,borderColor:mu,borderWidth:1.5,pointRadius:0,backgroundColor:"transparent"},
+ {label:"Threshold (4)",data:labels.map(function(){return 4}),borderColor:css("--g"),borderDash:[5,4],borderWidth:1.5,pointRadius:0,backgroundColor:"transparent"}]};
+ var o={responsive:true,maintainAspectRatio:false,scales:{r:{min:0,max:5,ticks:{stepSize:1,color:mu,backdropColor:"transparent"},grid:{color:gc},angleLines:{color:gc},pointLabels:{color:tc,font:{size:mode=="a"?11:9}}}},
+ plugins:{legend:{labels:{color:tc,boxWidth:14}},tooltip:{callbacks:{label:function(c){return c.dataset.label+": "+c.parsed.r.toFixed(2)}}}},
+ onClick:function(e,el){if(el.length){var i=el[0].index;if(mode=="d"){tab=i;drawTable()}else{hlA=mode=="a"?i:Q[i][0];tab="A";drawTable()}}}};
+ if(ch)ch.destroy();ch=new Chart(document.getElementById("rc"),{type:"radar",data:data,options:o})}
+function drawWhy(){var s=sel;document.getElementById("why").textContent="CPS "+s.cps.toFixed(1)+" = raw "+s.raw.toFixed(1)+(s.pen?" − penalty "+s.pen+" ("+s.x.l+" late CERT-In report(s))":"")+(s.caps.length?" → capped at "+s.lo+": "+s.caps.map(function(c){return c[0]}).join("; "):" · no caps active")+". ⚑ = critical control."}
+var qd=0,qmo=7,MON=["Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar"];
+var HL=["Dec 25","Jan 26","Feb 26","Mar 26","Apr 26","May 26","Jun 26","Jul 26","Aug 26","Sep 26","Oct 26","Nov 26"],SL=[6,-14,20,9,3,-8,25,-5],HS={},hv=1,hch=null,PAL=["#0b6e99","#d98a0b","#1a8f5a","#c8382f","#7b5ea7","#e0661a","#2a9d8f","#b5179e","#6b7a90","#8a9a2b"];
+function rnd(a,b,c){var x=Math.sin(a*12.9898+b*78.233+c*37.719)*43758.5453;return x-Math.floor(x)}
+function mk(k,now,s,c){var o=[];for(var m=0;m<11;m++){var t=(11-m)/11;o.push(Math.max(2,Math.min(98,now-s*t+(rnd(k,m,c)-.5)*7)))}return o}
+function H(p){if(!HS[p.k]){var s=SL[p.k]||0;HS[p.k]={c:mk(p.k,p.cps,s,0),d:p.doms.map(function(v,i){return v==null?null:mk(p.k,v,s*(.6+rnd(p.k,i,9)*.8),i+1)})}}return HS[p.k]}
+function ser(p){return H(p).c.concat([p.cps])}
+function dser(p,i){var d=H(p).d[i];return d?d.concat([p.doms[i]]):HL.map(function(){return null})}
+function dl(x){return x>=.5?'<span style="color:var(--g)">▲ '+x.toFixed(1)+'</span>':x<=-.5?'<span style="color:var(--r)">▼ '+Math.abs(x).toFixed(1)+'</span>':'<span style="color:var(--mu)">● 0.0</span>'}
+function spark(a){var pts=a.map(function(v,i){return(i*8)+","+(22-v*.2).toFixed(1)}).join(" ");return'<svg width="88" height="24" viewBox="0 0 88 24"><polyline fill="none" style="stroke:'+(a[11]>=a[0]?"var(--g)":"var(--r)")+'" stroke-width="1.7" points="'+pts+'"/></svg>'}
+function drawHist(){var tc=css("--tx"),gc=css("--grid"),mu=css("--mu"),ac=css("--ac"),ds,z=shown();
+ if(hv==1){var s=ser(sel),av=HL.map(function(_,m){return z.reduce(function(a,p){return a+ser(p)[m]},0)/z.length});
+  ds=[{label:sel.n,data:s,borderColor:ac,backgroundColor:ac+"33",fill:true,tension:.25,borderWidth:2.5,pointRadius:4,pointBackgroundColor:s.map(function(v){return css(col(v/20).slice(4,-1))})},{label:"Average (shown plants)",data:av,borderColor:mu,borderWidth:1.5,pointRadius:0,tension:.25}];document.getElementById("hh").textContent="Compliance score history · "+sel.n}
+ else if(hv==2){ds=z.map(function(p,i){var c=PAL[i%PAL.length];return{label:p.n,data:ser(p),borderColor:c,backgroundColor:c,tension:.25,borderWidth:p==sel?3.5:1.5,pointRadius:p==sel?3:0}});document.getElementById("hh").textContent="Compliance score history · all plants shown"}
+ else{ds=DOM.map(function(d,i){var c=PAL[i%PAL.length];return{label:d[0]+" "+d[1].split(" & ")[0].split(":")[0],data:dser(sel,i),borderColor:c,backgroundColor:c,tension:.25,borderWidth:1.8,pointRadius:0,spanGaps:true}});document.getElementById("hh").textContent="Domain score history · "+sel.n}
+ [[85,"A 85"],[70,"B 70"],[50,"C 50"]].forEach(function(b){ds.push({label:b[1],_t:1,data:HL.map(function(){return b[0]}),borderColor:mu,borderDash:[4,4],borderWidth:1,pointRadius:0,backgroundColor:"transparent"})});
+ if(hch)hch.destroy();hch=new Chart(document.getElementById("hc"),{type:"line",data:{labels:HL,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},scales:{y:{min:0,max:100,ticks:{color:mu},grid:{color:gc},title:{display:true,text:"CPS (0–100)",color:mu}},x:{ticks:{color:mu},grid:{color:gc}}},plugins:{legend:{labels:{color:tc,boxWidth:14,filter:function(i,d){return!d.datasets[i.datasetIndex]._t}}},tooltip:{filter:function(i){return!i.dataset._t},callbacks:{label:function(c){return c.parsed.y==null?null:c.dataset.label+": "+c.parsed.y.toFixed(1)}}}}}})}
+["hv1","hv2","hv3"].forEach(function(id,i){document.getElementById(id).onclick=function(){hv=i+1;["hv1","hv2","hv3"].forEach(function(j){document.getElementById(j).className=j==id?"on":""});drawHist()}});
+var SUBS=[];
+function sel3(o,v,qi,w){return'<select data-qi="'+qi+'" data-w="'+w+'">'+o.map(function(t,j){return'<option value="'+j+'"'+(j==v?" selected":"")+'>'+t+'</option>'}).join("")+'</select>'}
+function qRender(k){var p=pl.find(function(x){return x.k==k}),h="";
+ DOM.forEach(function(d,i){var rows="";QB.forEach(function(q,qi){if(q[1]!=i||!app(q[0],k))return;var st=q[3]=="E"?ES[p.x.e]:PS[k],opts=OL[q[4]].concat(q[0]=="D6.1"||q[0]=="D6.5"?["N/A · no incident in the period"]:[]);
+  rows+="<tr><td>"+q[0]+(q[6]?" ⚑":"")+"</td><td>"+q[2]+"</td><td>"+(q[3]=="E"?"Entity":"Plant")+"</td><td>"+sel3(opts,st.a[qi],qi,"a")+"</td><td>"+(q[7]?sel3(EL,st.e[qi],qi,"e"):"–")+"</td></tr>"});
+  if(rows)h+="<h3>"+d[0]+" "+d[1]+"</h3><div class=\"tbw\"><table><tr><th>ID</th><th>Question</th><th>Scope</th><th>Answer</th><th>Evidence</th></tr>"+rows+"</table></div>"});
+ document.getElementById("qf").innerHTML=h;document.getElementById("ql").value=p.x.l;document.getElementById("qo").value=p.x.d;document.getElementById("qr").innerHTML=""}
+function qSaved(){document.getElementById("qsv").innerHTML=SUBS.length?"<h2 style=\"margin-top:14px\">Saved scores (this session)</h2><table style=\"min-width:520px\"><tr><th>Plant</th><th>Saved at</th><th>Previous CPS</th><th>New CPS</th><th>Band</th></tr>"+SUBS.map(function(s){return"<tr><td>"+s.n+"</td><td>"+s.at+"</td><td>"+s.o.toFixed(1)+"</td><td><b>"+s.c.toFixed(1)+"</b></td><td>"+s.b+" "+BN[s.b]+"</td></tr>"}).join("")+"</table>":""}
+document.getElementById("qopen").onclick=function(){var q=document.getElementById("qp"),l=document.getElementById("qpl");q.style.display="block";
+ l.innerHTML=pl.slice().sort(function(a,b){return a.n<b.n?-1:1}).map(function(p){return'<option value="'+p.k+'"'+(p==sel?" selected":"")+">"+p.n+" ("+p.x.e+")</option>"}).join("");qRender(+l.value);qSaved();q.scrollIntoView({behavior:"smooth"})};
+document.getElementById("qpl").onchange=function(){qRender(+this.value)};
+document.getElementById("qc").onclick=function(){document.getElementById("qp").style.display="none"};
+document.getElementById("qs1").onclick=function(){var k=+document.getElementById("qpl").value,p=pl.find(function(x){return x.k==k}),o=p.cps,e=p.x.e;
+ document.querySelectorAll("#qf select").forEach(function(s){var qi=+s.dataset.qi,q=QB[qi],st=q[3]=="E"?ES[e]:PS[k];st[s.dataset.w][qi]=+s.value});
+ p.x.l=Math.max(0,+document.getElementById("ql").value||0);p.x.d=Math.max(0,+document.getElementById("qo").value||0);
+ var oth=0;pl.forEach(function(x){if(x!=p&&x.x.e==e){Object.assign(x,cares(x.k));oth++}});Object.assign(p,cares(k));
+ SUBS.unshift({n:p.n,at:new Date().toLocaleString(),o:o,c:p.cps,b:p.bd});sel=p;if(shown().indexOf(p)<0)flt="All";drawAll();
+ document.getElementById("qr").innerHTML='<p style="margin:0 0 8px"><b>Saved.</b> '+p.n+": CPS "+o.toFixed(1)+" → <b>"+p.cps.toFixed(1)+"</b> (band "+p.bd+" "+BN[p.bd]+", criticality "+cat(p.ct)+", risk "+cat(p.pr)+")."+(oth?" Entity-level answers are shared, so "+oth+" other plant(s) of "+e+" were recalculated.":"")+"</p>";qSaved()};
+function drawAll(){drawList();drawKpi();drawWhy();drawRadar();drawTable();drawHist()}
+["ba","bp","bd"].forEach(function(id,i){document.getElementById(id).onclick=function(){mode="apd"[i];["ba","bp","bd"].forEach(function(j){document.getElementById(j).className=j==id?"on":""});drawRadar()}});
+
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawAll);
+drawAll();
+</script></body></html>
